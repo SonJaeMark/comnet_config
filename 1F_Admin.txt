@@ -1,0 +1,100 @@
+enable
+config terminal
+hostname AS-1F
+no ip domain-lookup
+line con 0
+ logging synchronous
+ exit
+vlan 10
+ name PRESIDENT
+vlan 20
+ name REGISTRAR
+vlan 30
+ name ACCOUNTING
+vlan 40
+ name HR
+vlan 50
+ name ADMISSIONS
+vlan 60
+ name PRN-1F
+vlan 70
+ name WIFI-STAFF-1F
+ exit
+interface GigabitEthernet0/1
+ description TO-DIST-1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,50,60,70
+ no shutdown
+ exit
+interface FastEthernet0/1
+ description PC-1F-President
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/2
+ description PC-1F-Registrar
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/3
+ description PC-1F-Accounting
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/4
+ description PC-1F-HR
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/5
+ description PC-1F-Admissions
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/6
+ description PRN-1F-1
+ switchport mode access
+ switchport access vlan 60
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/7
+ description PRN-1F-2
+ switchport mode access
+ switchport access vlan 60
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/8
+ description PRN-1F-3
+ switchport mode access
+ switchport access vlan 60
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/9
+ description AP-1F-1
+ switchport mode access
+ switchport access vlan 70
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/10
+ description AP-1F-2
+ switchport mode access
+ switchport access vlan 70
+ spanning-tree portfast
+ no shutdown
+ exit
+end
+write memory

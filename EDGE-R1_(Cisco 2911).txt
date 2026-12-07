@@ -1,0 +1,29 @@
+enable
+configure terminal
+hostname EDGE-R1
+no ip domain-lookup
+line con 0
+ logging synchronous
+ exit
+interface GigabitEthernet0/0
+ description TO-CORE-1
+ ip address 10.0.0.1 255.255.255.252
+ ip nat inside
+ no shutdown
+ exit
+interface GigabitEthernet0/1
+ description TO-ISP-WEB
+ ip address 203.0.113.1 255.255.255.252
+ ip nat outside
+ no shutdown
+ exit
+ip route 0.0.0.0 0.0.0.0 203.0.113.2
+access-list 1 permit 192.168.0.0 0.0.255.255
+ip nat inside source list 1 interface GigabitEthernet0/1 overload
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.0 0.0.0.3 area 0
+ default-information originate
+ exit
+end
+write memory

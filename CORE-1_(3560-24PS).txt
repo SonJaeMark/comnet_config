@@ -1,0 +1,32 @@
+enable
+config terminal
+hostname CORE-1
+no ip domain-lookup
+line con 0
+ logging synchronous
+ exit
+ip routing
+interface FastEthernet0/24
+ description TO-EDGE-R1
+ no switchport
+ ip address 10.0.0.2 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/1
+ description TO-DIST-1
+ no switchport
+ ip address 10.0.0.5 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/2
+ description TO-DIST-2
+ no switchport
+ ip address 10.0.0.9 255.255.255.252
+ no shutdown
+ exit
+router ospf 1
+ router-id 2.2.2.2
+ network 10.0.0.0 0.0.0.255 area 0
+ exit
+end
+write memory

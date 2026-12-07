@@ -1,0 +1,249 @@
+enable
+config terminal
+hostname DIST-2
+no ip domain-lookup
+line con 0
+ logging synchronous
+ exit
+ip routing
+! --- VLANs ---
+vlan 410
+ name GUIDANCE
+vlan 420
+ name CLINIC
+vlan 430
+ name STUDENT-AFFAIRS
+vlan 440
+ name ENROLLMENT
+vlan 450
+ name PRN-5F
+vlan 460
+ name STUDENT-WIFI-5F
+vlan 510
+ name RESEARCH-LABS
+vlan 520
+ name DEVELOPMENT
+vlan 530
+ name RESEARCH-SERVER
+vlan 540
+ name WIFI-6F
+vlan 610
+ name DHCP-DNS-SERVERS
+vlan 620
+ name WEB-BACKUP-SERVERS
+vlan 630
+ name NOC-PCS
+vlan 640
+ name MONITORING
+vlan 710
+ name AUDITORIUM
+vlan 720
+ name CAMPUS-SECURITY
+vlan 730
+ name GUEST-WIFI
+ exit
+! --- Routed Uplink to Core ---
+interface GigabitEthernet0/1
+ description TO-CORE-1
+ no switchport
+ ip address 10.0.0.10 255.255.255.252
+ no shutdown
+ exit
+! --- Trunks to Access Switches ---
+interface FastEthernet0/1
+ description TO-AS-5F
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 410,420,430,440,450,460
+ no shutdown
+ exit
+interface FastEthernet0/2
+ description TO-AS-6F
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 510,520,530,540
+ no shutdown
+ exit
+interface FastEthernet0/3
+ description TO-AS-7F
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 610,620,630,640
+ no shutdown
+ exit
+interface FastEthernet0/4
+ description TO-AS-8F
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 710,720,730
+ no shutdown
+ exit
+! --- SVIs (Default Gateways - No Helper Needed) ---
+interface vlan 410
+ description GUIDANCE
+ ip address 192.168.41.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 420
+ description CLINIC
+ ip address 192.168.42.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 430
+ description STUDENT-AFFAIRS
+ ip address 192.168.43.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 440
+ description ENROLLMENT
+ ip address 192.168.44.1 255.255.255.240
+ no shutdown
+ exit
+interface vlan 450
+ description PRN-5F
+ ip address 192.168.45.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 460
+ description STUDENT-WIFI-5F
+ ip address 192.168.96.1 255.255.248.0
+ no shutdown
+ exit
+interface vlan 510
+ description RESEARCH-LABS
+ ip address 192.168.51.1 255.255.255.224
+ no shutdown
+ exit
+interface vlan 520
+ description DEVELOPMENT
+ ip address 192.168.52.1 255.255.255.240
+ no shutdown
+ exit
+interface vlan 530
+ description RESEARCH-SERVER
+ ip address 192.168.53.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 540
+ description WIFI-6F
+ ip address 192.168.54.1 255.255.255.192
+ no shutdown
+ exit
+interface vlan 610
+ description DHCP-DNS-SERVERS
+ ip address 192.168.61.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 620
+ description WEB-BACKUP-SERVERS
+ ip address 192.168.62.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 630
+ description NOC-PCS
+ ip address 192.168.63.1 255.255.255.240
+ no shutdown
+ exit
+interface vlan 640
+ description MONITORING
+ ip address 192.168.64.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 710
+ description AUDITORIUM
+ ip address 192.168.71.1 255.255.255.224
+ no shutdown
+ exit
+interface vlan 720
+ description CAMPUS-SECURITY
+ ip address 192.168.72.1 255.255.255.240
+ no shutdown
+ exit
+interface vlan 730
+ description GUEST-WIFI
+ ip address 192.168.73.1 255.255.255.0
+ no shutdown
+ exit
+! --- Option B: Local DHCP Exclusions & Pools ---
+ip dhcp excluded-address 192.168.41.1
+ip dhcp excluded-address 192.168.42.1
+ip dhcp excluded-address 192.168.43.1
+ip dhcp excluded-address 192.168.44.1
+ip dhcp excluded-address 192.168.96.1 192.168.96.10
+ip dhcp excluded-address 192.168.51.1
+ip dhcp excluded-address 192.168.52.1
+ip dhcp excluded-address 192.168.54.1
+ip dhcp excluded-address 192.168.63.1
+ip dhcp excluded-address 192.168.71.1
+ip dhcp excluded-address 192.168.72.1
+ip dhcp excluded-address 192.168.73.1
+ip dhcp pool V410-GUIDANCE
+ network 192.168.41.0 255.255.255.248
+ default-router 192.168.41.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V420-CLINIC
+ network 192.168.42.0 255.255.255.248
+ default-router 192.168.42.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V430-STUDENT-AFFAIRS
+ network 192.168.43.0 255.255.255.248
+ default-router 192.168.43.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V440-ENROLLMENT
+ network 192.168.44.0 255.255.255.240
+ default-router 192.168.44.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V460-STUDENT-WIFI-5F
+ network 192.168.96.0 255.255.248.0
+ default-router 192.168.96.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V510-RESEARCH-LABS
+ network 192.168.51.0 255.255.255.224
+ default-router 192.168.51.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V520-DEVELOPMENT
+ network 192.168.52.0 255.255.255.240
+ default-router 192.168.52.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V540-WIFI-6F
+ network 192.168.54.0 255.255.255.192
+ default-router 192.168.54.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V630-NOC-PCS
+ network 192.168.63.0 255.255.255.240
+ default-router 192.168.63.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V710-AUDITORIUM
+ network 192.168.71.0 255.255.255.224
+ default-router 192.168.71.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V720-CAMPUS-SECURITY
+ network 192.168.72.0 255.255.255.240
+ default-router 192.168.72.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V730-GUEST-WIFI
+ network 192.168.73.0 255.255.255.0
+ default-router 192.168.73.1
+ dns-server 192.168.61.3
+ exit
+! --- OSPF ---
+router ospf 1
+ router-id 4.4.4.4
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ network 10.0.0.0 0.0.0.255 area 0
+ network 192.168.0.0 0.0.255.255 area 0
+ exit
+end
+write memory

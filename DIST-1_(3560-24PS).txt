@@ -1,0 +1,346 @@
+enable
+config terminal
+hostname DIST-1
+no ip domain-lookup
+line con 0
+ logging synchronous
+ exit
+ip routing
+! --- VLANs ---
+vlan 10
+ name PRESIDENT
+vlan 20
+ name REGISTRAR
+vlan 30
+ name ACCOUNTING
+vlan 40
+ name HR
+vlan 50
+ name ADMISSIONS
+vlan 60
+ name PRN-1F
+vlan 70
+ name WIFI-STAFF-1F
+vlan 110
+ name NETLAB
+vlan 120
+ name VIRTLAB
+vlan 130
+ name MACOS-LAB
+vlan 140
+ name LINUX-LAB
+vlan 150
+ name CYBERSECURITY-LAB
+vlan 160
+ name PRN-2F
+vlan 170
+ name WIFI-IT-2F
+vlan 210
+ name CLASSROOMS
+vlan 220
+ name FACULTY
+vlan 230
+ name OFFICES
+vlan 240
+ name PRN-3F
+vlan 250
+ name STUDENT-WIFI-3F
+vlan 310
+ name DIGITAL-LIBRARY
+vlan 320
+ name E-LEARNING
+vlan 330
+ name LIBRARY-RESEARCH
+vlan 340
+ name PRN-4F
+vlan 350
+ name STUDENT-WIFI-4F
+ exit
+! --- Routed Uplink to Core ---
+interface GigabitEthernet0/1
+ description TO-CORE-1
+ no switchport
+ ip address 10.0.0.6 255.255.255.252
+ no shutdown
+ exit
+! --- Trunks to Access Switches ---
+interface FastEthernet0/1
+ description TO-AS-1F
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,50,60,70
+ no shutdown
+ exit
+interface FastEthernet0/2
+ description TO-AS-2F
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 110,120,130,140,150,160,170
+ no shutdown
+ exit
+interface FastEthernet0/3
+ description TO-AS-3F
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 210,220,230,240,250
+ no shutdown
+ exit
+interface FastEthernet0/4
+ description TO-AS-4F
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 310,320,330,340,350
+ no shutdown
+ exit
+! --- SVIs (Default Gateways - No Helper Needed) ---
+interface vlan 10
+ description PRESIDENT
+ ip address 192.168.10.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 20
+ description REGISTRAR
+ ip address 192.168.20.1 255.255.255.240
+ no shutdown
+ exit
+interface vlan 30
+ description ACCOUNTING
+ ip address 192.168.30.1 255.255.255.240
+ no shutdown
+ exit
+interface vlan 40
+ description HR
+ ip address 192.168.40.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 50
+ description ADMISSIONS
+ ip address 192.168.50.1 255.255.255.240
+ no shutdown
+ exit
+interface vlan 60
+ description PRN-1F
+ ip address 192.168.60.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 70
+ description WIFI-STAFF-1F
+ ip address 192.168.70.1 255.255.255.192
+ no shutdown
+ exit
+interface vlan 110
+ description NETLAB
+ ip address 192.168.110.1 255.255.255.192
+ no shutdown
+ exit
+interface vlan 120
+ description VIRTLAB
+ ip address 192.168.120.1 255.255.255.224
+ no shutdown
+ exit
+interface vlan 130
+ description MACOS-LAB
+ ip address 192.168.130.1 255.255.255.224
+ no shutdown
+ exit
+interface vlan 140
+ description LINUX-LAB
+ ip address 192.168.140.1 255.255.255.224
+ no shutdown
+ exit
+interface vlan 150
+ description CYBERSECURITY-LAB
+ ip address 192.168.150.1 255.255.255.224
+ no shutdown
+ exit
+interface vlan 160
+ description PRN-2F
+ ip address 192.168.160.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 170
+ description WIFI-IT-2F
+ ip address 192.168.170.1 255.255.255.128
+ no shutdown
+ exit
+interface vlan 210
+ description CLASSROOMS
+ ip address 192.168.210.1 255.255.255.224
+ no shutdown
+ exit
+interface vlan 220
+ description FACULTY
+ ip address 192.168.220.1 255.255.255.240
+ no shutdown
+ exit
+interface vlan 230
+ description OFFICES
+ ip address 192.168.230.1 255.255.255.240
+ no shutdown
+ exit
+interface vlan 240
+ description PRN-3F
+ ip address 192.168.240.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 250
+ description STUDENT-WIFI-3F
+ ip address 192.168.80.1 255.255.248.0
+ no shutdown
+ exit
+interface vlan 310
+ description DIGITAL-LIBRARY
+ ip address 192.168.31.1 255.255.255.224
+ no shutdown
+ exit
+interface vlan 320
+ description E-LEARNING
+ ip address 192.168.32.1 255.255.255.224
+ no shutdown
+ exit
+interface vlan 330
+ description LIBRARY-RESEARCH
+ ip address 192.168.33.1 255.255.255.240
+ no shutdown
+ exit
+interface vlan 340
+ description PRN-4F
+ ip address 192.168.34.1 255.255.255.248
+ no shutdown
+ exit
+interface vlan 350
+ description STUDENT-WIFI-4F
+ ip address 192.168.88.1 255.255.248.0
+ no shutdown
+ exit
+! --- Option B: Local DHCP Exclusions & Pools ---
+ip dhcp excluded-address 192.168.10.1
+ip dhcp excluded-address 192.168.20.1
+ip dhcp excluded-address 192.168.30.1
+ip dhcp excluded-address 192.168.40.1
+ip dhcp excluded-address 192.168.50.1
+ip dhcp excluded-address 192.168.70.1
+ip dhcp excluded-address 192.168.110.1
+ip dhcp excluded-address 192.168.120.1
+ip dhcp excluded-address 192.168.130.1
+ip dhcp excluded-address 192.168.140.1
+ip dhcp excluded-address 192.168.150.1
+ip dhcp excluded-address 192.168.170.1
+ip dhcp excluded-address 192.168.210.1
+ip dhcp excluded-address 192.168.220.1
+ip dhcp excluded-address 192.168.230.1
+ip dhcp excluded-address 192.168.80.1 192.168.80.10
+ip dhcp excluded-address 192.168.31.1
+ip dhcp excluded-address 192.168.32.1
+ip dhcp excluded-address 192.168.33.1
+ip dhcp excluded-address 192.168.88.1 192.168.88.10
+ip dhcp pool V10-PRESIDENT
+ network 192.168.10.0 255.255.255.248
+ default-router 192.168.10.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V20-REGISTRAR
+ network 192.168.20.0 255.255.255.240
+ default-router 192.168.20.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V30-ACCOUNTING
+ network 192.168.30.0 255.255.255.240
+ default-router 192.168.30.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V40-HR
+ network 192.168.40.0 255.255.255.248
+ default-router 192.168.40.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V50-ADMISSIONS
+ network 192.168.50.0 255.255.255.240
+ default-router 192.168.50.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V70-WIFI-STAFF-1F
+ network 192.168.70.0 255.255.255.192
+ default-router 192.168.70.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V110-NETLAB
+ network 192.168.110.0 255.255.255.192
+ default-router 192.168.110.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V120-VIRTLAB
+ network 192.168.120.0 255.255.255.224
+ default-router 192.168.120.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V130-MACOS-LAB
+ network 192.168.130.0 255.255.255.224
+ default-router 192.168.130.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V140-LINUX-LAB
+ network 192.168.140.0 255.255.255.224
+ default-router 192.168.140.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V150-CYBERSECURITY-LAB
+ network 192.168.150.0 255.255.255.224
+ default-router 192.168.150.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V170-WIFI-IT-2F
+ network 192.168.170.0 255.255.255.128
+ default-router 192.168.170.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V210-CLASSROOMS
+ network 192.168.210.0 255.255.255.224
+ default-router 192.168.210.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V220-FACULTY
+ network 192.168.220.0 255.255.255.240
+ default-router 192.168.220.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V230-OFFICES
+ network 192.168.230.0 255.255.255.240
+ default-router 192.168.230.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V250-STUDENT-WIFI-3F
+ network 192.168.80.0 255.255.248.0
+ default-router 192.168.80.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V310-DIGITAL-LIBRARY
+ network 192.168.31.0 255.255.255.224
+ default-router 192.168.31.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V320-E-LEARNING
+ network 192.168.32.0 255.255.255.224
+ default-router 192.168.32.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V330-LIBRARY-RESEARCH
+ network 192.168.33.0 255.255.255.240
+ default-router 192.168.33.1
+ dns-server 192.168.61.3
+ exit
+ip dhcp pool V350-STUDENT-WIFI-4F
+ network 192.168.88.0 255.255.248.0
+ default-router 192.168.88.1
+ dns-server 192.168.61.3
+ exit
+! --- OSPF ---
+router ospf 1
+ router-id 3.3.3.3
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ network 10.0.0.0 0.0.0.255 area 0
+ network 192.168.0.0 0.0.255.255 area 0
+ exit
+end
+write memory
