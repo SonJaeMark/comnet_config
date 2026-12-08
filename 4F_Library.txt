@@ -1,0 +1,83 @@
+enable
+config terminal
+hostname AS-4F
+no ip domain-lookup
+line con 0
+ logging synchronous
+ exit
+vlan 310
+ name DIGITAL-LIBRARY
+vlan 320
+ name E-LEARNING
+vlan 330
+ name LIBRARY-RESEARCH
+vlan 340
+ name PRN-4F
+vlan 350
+ name STUDENT-WIFI-4F
+ exit
+interface FastEthernet0/1
+ description TO-DIST-1-Fa0/4
+ switchport mode trunk
+ switchport trunk allowed vlan 310,320,330,340,350
+ no shutdown
+ exit
+interface FastEthernet0/2
+ description PC-4F-DigitalLib
+ switchport mode access
+ switchport access vlan 310
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/3
+ description PC-4F-ELearning
+ switchport mode access
+ switchport access vlan 320
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/4
+ description PC-4F-Research
+ switchport mode access
+ switchport access vlan 330
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/5
+ description PRN-4F-1
+ switchport mode access
+ switchport access vlan 340
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/6
+ description PRN-4F-2
+ switchport mode access
+ switchport access vlan 340
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/7
+ description AP-4F-1
+ switchport mode access
+ switchport access vlan 350
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/8
+ description AP-4F-2
+ switchport mode access
+ switchport access vlan 350
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/9
+ description AP-4F-3
+ switchport mode access
+ switchport access vlan 350
+ spanning-tree portfast
+ no shutdown
+ exit
+end
+write memory
+ 

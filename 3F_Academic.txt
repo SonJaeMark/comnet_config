@@ -1,0 +1,83 @@
+enable
+config terminal
+hostname AS-3F
+no ip domain-lookup
+line con 0
+ logging synchronous
+ exit
+vlan 210
+ name CLASSROOMS
+vlan 220
+ name FACULTY
+vlan 230
+ name OFFICES
+vlan 240
+ name PRN-3F
+vlan 250
+ name STUDENT-WIFI-3F
+ exit
+interface FastEthernet0/1
+ description TO-DIST-1-Fa0/3
+ switchport mode trunk
+ switchport trunk allowed vlan 210,220,230,240,250
+ no shutdown
+ exit
+interface FastEthernet0/2
+ description PC-3F-Classroom
+ switchport mode access
+ switchport access vlan 210
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/3
+ description PC-3F-Faculty
+ switchport mode access
+ switchport access vlan 220
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/4
+ description PC-3F-DeptOffice
+ switchport mode access
+ switchport access vlan 230
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/5
+ description PRN-3F-1
+ switchport mode access
+ switchport access vlan 240
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/6
+ description PRN-3F-2
+ switchport mode access
+ switchport access vlan 240
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/7
+ description AP-3F-1
+ switchport mode access
+ switchport access vlan 250
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/8
+ description AP-3F-2
+ switchport mode access
+ switchport access vlan 250
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/9
+ description AP-3F-3
+ switchport mode access
+ switchport access vlan 250
+ spanning-tree portfast
+ no shutdown
+ exit
+end
+write memory
+ 

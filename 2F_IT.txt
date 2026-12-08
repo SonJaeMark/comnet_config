@@ -1,0 +1,110 @@
+enable
+config terminal
+hostname AS-2F
+no ip domain-lookup
+line con 0
+ logging synchronous
+ exit
+vlan 110
+ name NETLAB
+vlan 120
+ name VIRTLAB
+vlan 130
+ name MACOS-LAB
+vlan 140
+ name LINUX-LAB
+vlan 150
+ name CYBERSECURITY-LAB
+vlan 160
+ name PRN-2F
+vlan 170
+ name WIFI-IT-2F
+vlan 180
+ name IT-FACULTY
+ exit
+interface FastEthernet0/1
+ description TO-DIST-1-Fa0/2
+ switchport mode trunk
+ switchport trunk allowed vlan 110,120,130,140,150,160,170,180
+ no shutdown
+ exit
+interface FastEthernet0/2
+ description PC-2F-NetLab
+ switchport mode access
+ switchport access vlan 110
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/3
+ description PC-2F-VirtLab
+ switchport mode access
+ switchport access vlan 120
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/4
+ description PC-2F-macOSLab
+ switchport mode access
+ switchport access vlan 130
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/5
+ description PC-2F-LinuxLab
+ switchport mode access
+ switchport access vlan 140
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/6
+ description PC-2F-CyberLab
+ switchport mode access
+ switchport access vlan 150
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/7
+ description PC-2F-ITFaculty
+ switchport mode access
+ switchport access vlan 180
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/8
+ description PRN-2F-1
+ switchport mode access
+ switchport access vlan 160
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/9
+ description PRN-2F-2
+ switchport mode access
+ switchport access vlan 160
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/10
+ description PRN-2F-3
+ switchport mode access
+ switchport access vlan 160
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/11
+ description AP-2F-1
+ switchport mode access
+ switchport access vlan 170
+ spanning-tree portfast
+ no shutdown
+ exit
+interface FastEthernet0/12
+ description AP-2F-2
+ switchport mode access
+ switchport access vlan 170
+ spanning-tree portfast
+ no shutdown
+ exit
+end
+write memory
+ 
